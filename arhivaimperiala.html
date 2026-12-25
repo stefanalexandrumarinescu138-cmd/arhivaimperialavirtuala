@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arhiva Statelor Succesoare — Renașterea 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #05070c;
+      --bg-panel: rgba(11, 16, 26, 0.88);
+      --bg-card: rgba(16, 23, 38, 0.92);
+      --gold: #d4af37;
+      --gold-bright: #f5d76e;
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --cyan: #00e5ff;
+      --cyan-dim: rgba(0, 229, 255, 0.2);
+      --crimson: #e11d48;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: var(--gold);
+      --accent-glow: rgba(212, 175, 55, 0.35);
+    }
+
+    /* Teme dinamice per stat */
+    body[data-state="germana"] { --accent: #f59e0b; --accent-glow: rgba(245, 158, 11, 0.35); }
+    body[data-state="soimi"]   { --accent: #e11d48; --accent-glow: rgba(225, 29, 72, 0.35); }
+    body[data-state="krimbox"] { --accent: #10b981; --accent-glow: rgba(16, 185, 129, 0.35); }
+    body[data-state="rie"]     { --accent: #00e5ff; --accent-glow: rgba(0, 229, 255, 0.35); }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 229, 255, 0.08), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header Imperial Cyber */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 7, 12, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-dim);
+      padding: 16px 24px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .top-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-sub {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 18px var(--gold-dim);
+    }
+
+    /* Selector State */
+    .state-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .state-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .state-btn:hover {
+      color: #fff;
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .state-btn.active {
+      color: #05070c;
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    /* Container principal */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    /* Panou Hero al statului */
+    .state-view {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .state-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--accent);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.5), inset 0 0 30px var(--accent-glow);
+      position: relative;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .badge-gold {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+      text-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 900px;
+    }
+
+    /* Bara de statistici rapide */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .stat-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 2px solid var(--accent);
+      border-radius: 5px;
+      padding: 12px 16px;
+    }
+
+    .stat-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    /* Grid cele 5 secțiuni */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .sec-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 8px;
+      padding: 24px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sec-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .sec-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .sec-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .sec-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sec-card p {
+      color: var(--text-main);
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+    }
+
+    .sec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sec-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .sec-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .highlight-gold {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .alert-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 5px;
+      border: 1px solid rgba(225, 29, 72, 0.5);
+      background: rgba(225, 29, 72, 0.1);
+      color: #fecdd3;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--gold-dim);
+      color: var(--text-muted);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .sections-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body data-state="germana">
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <span class="brand-sub">Arhiva Imperială Cyber // Renașterea 2025</span>
+        <span class="brand-title">STATELE SUCCESOARE</span>
+      </div>
+      <nav class="state-nav" aria-label="Selectare stat succesor">
+        <button class="state-btn active" data-target="germana">1. Confederația Germană</button>
+        <button class="state-btn" data-target="soimi">2. Șoimii Negri (UTA)</button>
+        <button class="state-btn" data-target="krimbox">3. Teritoriul Krimbox</button>
+        <button class="state-btn" data-target="rie">4. Republica Imperială Europeană</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- ===================================================== -->
+    <!-- STATUL 1: CONFEDERAȚIA GERMANĂ (FOSTUL GHG)           -->
+    <!-- ===================================================== -->
+    <section id="germana" class="state-view active" aria-label="Confederația Germană">
+      <div class="hero-card">
+        <div class="hero-meta">
+          <span class="badge">Stat Succesor // 01</span>
+          <span class="badge badge-gold">Succesor al Fostului GHG</span>
+          <span class="badge">Status: Autonomie Tehnocrată</span>
+        </div>
+        <h1 class="hero-title">Confederația Germană</h1>
+        <p class="hero-subtitle">
+          Ridicată din cenușa colapsului economic și militar al fostului GHG, Confederația Germană și-a păstrat identitatea națională și centrul de greutate la <span class="highlight">Viena</span>, reinventându-se ca o citadelă tehnocratică fidelă modelului Comunității.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Centru de Putere</div>
+            <div class="stat-value">Viena (Capitală Federală)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Regim Politic</div>
+            <div class="stat-value">Tehnocrat (Model Comunitate)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Identitate Națională</div>
+            <div class="stat-value">Păstrată &amp; Reformată</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Profil Tehnologic</div>
+            <div class="stat-value">Lasere, Mașinării &amp; Tech</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sections-grid">
+        <article class="sec-card">
+          <span class="sec-num">01 // ARHIVĂ CRONOLOGICĂ</span>
+          <h2 class="sec-title">Istorie</h2>
+          <p>
+            <strong>Confederația Germană</strong> a luat naștere imediat după <span class="highlight">colapsul economic și militar al fostului GHG</span> în fața avansului decisiv al Comunității. Incapabilă să mai susțină războiul și sufocată de prăbușirea lanțurilor industriale, elita inginerească și administrativă central-europeană a renunțat la vechea doctrină a blocului și a semnat <em>Pactul de Reconstrucție Cibernetică</em>.
+          </p>
+          <p>
+            Spre deosebire de Șoimii Negri — considerați vinovați absoluți și plasați sub ocupație militară — spațiului german i s-a permis să își conserve <span class="highlight-gold">identitatea națională</span> și centrul istoric de decizie la <span class="highlight">Viena</span>, cu condiția integrării totale în noua arhitectură de ordine și stabilitate continentală.
+          </p>
+        </article>
+
+        <article class="sec-card">
+          <span class="sec-num">02 // GUVERNANȚĂ &amp; SISTEM</span>
+          <h2 class="sec-title">Organizare politică și tehnocrată</h2>
+          <p>
+            Confederația funcționează ca o <strong>federație tehnocratică descentralizată</strong>, construită direct pe <span class="highlight-gold">modelul Comunității</span>:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Directoratul de Sinteză (Viena):</span> Înlocuiește politica partizană clasică cu decizii bazate pe algoritmi de optimizare economică, balanțe energetice și prognoze industriale în timp real.</li>
+            <li><span class="highlight">Camerele Industriale ale Landurilor:</span> Provinciile beneficiază de autonomie executivă locală, dar răspund în fața unui cod unificat de eficiență inspirat de modelul Pitești.</li>
+            <li><span class="highlight">Loialitate Sistemică:</span> Conducerea tehnocrată colaborează direct cu structurile de stabilitate ale Comunității și Imperium, eliminând orice tentativă de revanșism din era GHG.</li>
+          </ul>
+        </article>
+
+        <article class="sec-card">
+          <span class="sec-num">03 // DOCTRINĂ &amp; SECURITATE</span>
+          <h2 class="sec-title">Strategie</h2>
+          <p>
+            Doctrina strategică a fost transformată radical: de la expansionismul haotic al fostului GHG la <strong>Apărare Activă și Suport Logistic Continental</strong>.
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Scut Industrial European:</span> Confederația servește drept platformă principală de producție, mentenanță și furnizare de echipamente grele pentru rutele ce leagă vestul de axa Dunăre–Marea Neagră–Canalul Transcaspic.</li>
+            <li><span class="highlight">Descurajare Tehnologică:</span> Armatele masive și costisitoare ale trecutului au fost înlocuite de unități automatizate de răspuns rapid și sisteme integrate de apărare energetică.</li>
+            <li><span class="highlight">Stabilitate Internă:</span> Structurile de securitate tehnocrată monitorizează permanent mediul industrial și digital pentru a preveni reapariția vechilor celule GHG.</li>
+          </ul>
+        </article>
+
+        <article class="sec-card">
+          <span class="sec-num">04 // INOVAȚIE &amp; PRODUCȚIE</span>
+          <h2 class="sec-title">Tehnologie și cercetare</h2>
+          <p>
+            Motorul renașterii germane este concentrat pe trei piloni industriali majori, recunoscuți la nivel continental:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Sisteme Laser de Precizie și Industriale:</span> Dezvoltarea de emițătoare laser de mare putere pentru prelucrare industrială, comunicații optice de mare viteză și apărare punctuală.</li>
+            <li><span class="highlight">Mașinării Grele Automatizate:</span> Fostele uzine ruinate din perioada GHG au fost reconstruite în complexe robotizate capabile să fabrice utilaje grele, componente energetice și aliaje de tip <em>Lex Armata</em>.</li>
+            <li><span class="highlight">Companii Tech Mari:</span> Giganții tehnologici locali au supraviețuit colapsului prin restructurare tehnocrată, devenind parteneri strategici pentru infrastructura digitală și energetică (compatibilă cu rețeaua <em>Jupmoxis</em>).</li>
+          </ul>
+        </article>
+
+        <article class="sec-card full-width">
+          <span class="sec-num">05 // OPERAȚIUNI CIVILE</span>
+          <h2 class="sec-title">Administrare</h2>
+          <p>
+            Administrarea Confederației Germane de la Viena îmbină rigoarea istorică germană cu precizia matematică a unei metropole cyber-imperiale:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Orașele-Nod (Smart-Citadels):</span> Foste centre industriale transformate în hub-uri urbane conectate, unde transportul, distribuția energiei, sănătatea și logistica sunt gestionate de o singură rețea centralizată.</li>
+            <li><span class="highlight">Transparență Algoritmică:</span> Bugetele și fondurile de reconstrucție sunt auditate automat în timp real, prevenind repetarea colapsului economic care a distrus fostul GHG.</li>
+            <li><span class="highlight">Reconversie Profesională:</span> Forța de muncă este integrată în programe continue de înaltă calificare tehnică, transformând o societate traumatizată de război într-una dintre cele mai productive provincii ale noii ere.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+	<!-- ===================================================== -->
+    <!-- STATUL 2: UNITATEA TERITORIALĂ ADMINISTRATIVĂ         -->
+    <!-- A FOSTULUI TERITORIU AL ȘOIMILOR NEGRI                -->
+    <!-- ===================================================== -->
+    <section id="soimi" class="state-view" aria-label="Unitatea Teritorială Administrativă a fostului Teritoriu al Șoimilor Negri">
+      <div class="hero-card">
+        <div class="hero-meta">
+          <span class="badge">Stat Succesor // 02</span>
+          <span class="badge badge-gold">Regim de Ocupație: 50 de Ani</span>
+          <span class="badge">Pază Exclusivă: ARX-9</span>
+        </div>
+        <h1 class="hero-title">Unitatea Teritorială Administrativă a Fostului Teritoriu al Șoimilor Negri</h1>
+        <p class="hero-subtitle">
+          Considerați <span class="highlight">vinovați în cronica războiului</span>, foștii Șoimi Negri — care au ambiționat să ocupe România — au sfârșit ocupați, dezideologizați și anihilați politic, trecând sub autoritatea directă a <span class="highlight-gold">Imperium</span> pentru o jumătate de secol.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Fondare &amp; Precedent</div>
+            <div class="stat-value">Martie 2024 (Virtual: 2023)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Durată Ocupație</div>
+            <div class="stat-value">50 de Ani (2024–2074)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Forță de Securitate</div>
+            <div class="stat-value">ARX-9 (Fără Armată / Poliție)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Monopol Tech Autorizat</div>
+            <div class="stat-value">Expocraft &amp; Astra Vortex</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sections-grid">
+        <article class="sec-card">
+          <span class="sec-num">01 // ARHIVĂ CRONOLOGICĂ</span>
+          <h2 class="sec-title">Istorie</h2>
+          <p>
+            Paradoxul suprem al noii ordini geopolitice: <strong>Șoimii Negri</strong> au pornit războiul cu ambiția declarată de a <span class="highlight">ocupa România</span> și de a șterge arhitectura Comunității, dar au sfârșit ei înșiși ocupați și anihilați ca entitate suverană. Declarați oficial <strong>vinovați pentru declanșarea și escaladarea conflictului</strong>, nu li s-a acordat autonomia tehnocratică a Vienei (Confederația Germană).
+          </p>
+          <p>
+            Modelul de guvernare digitală al acestui teritoriu a fost testat pentru prima dată în <span class="highlight-gold">mediul virtual încă din 2023</span>. În lumea reală, Unitatea a fost fondată oficial în <span class="highlight">martie 2024</span>, odată cu intrarea în vigoare a mandatului de <strong>50 de ani de ocupație militară</strong> (2024–2074).
+          </p>
+        </article>
+
+        <article class="sec-card">
+          <span class="sec-num">02 // GUVERNANȚĂ &amp; SISTEM</span>
+          <h2 class="sec-title">Organizare politică și tehnocrată</h2>
+          <p>
+            Unitatea nu este un stat național, ci o <strong>structură administrativă sub regim de ocupație</strong>, inspirată tehnic de modelul Comunității, dar supusă unor <strong>reguli specifice de control total</strong>:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Absența Totală a Ideologiei:</span> Spre deosebire de Confederația Germană (care și-a păstrat identitatea națională), fosta doctrină a Șoimilor Negri a fost ștearsă definitiv din spațiul public, educațional și digital.</li>
+            <li><span class="highlight">Autoritatea Directă a Imperium:</span> Nu există parlament local suveran sau partide politice; toate directivele strategice, legislative și de securitate vin direct de la comandamentul central <strong>Imperium</strong>.</li>
+            <li><span class="highlight">Embargo Cultural și Media:</span> Populației și entităților locale le este strict interzis să producă <span class="highlight">filme sub licență proprie</span>; întreaga producție media și informațională este filtrată și autorizată exclusiv de Imperium.</li>
+          </ul>
+        </article>
+
+        <article class="sec-card">
+          <span class="sec-num">03 // DOCTRINĂ &amp; SECURITATE</span>
+          <h2 class="sec-title">Strategie</h2>
+          <p>
+            Fiind o zonă de ocupație militară de 50 de ani, teritoriul este <strong>complet demilitarizat și neutralizat</strong> din punct de vedere al forței proprii:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Fără Armată, Poliție sau Servicii Secrete:</span> Unitatea nu are voie să organizeze armată, forță de poliție locală sau servicii de informații proprii.</li>
+            <li><span class="highlight">Pază Exclusivă ARX-9:</span> Întreaga ordine publică, securitatea perimetrală și supravegherea internă sunt asigurate direct de garnizoanele și unitățile autonome <strong>ARX-9</strong>.</li>
+            <li><span class="highlight">Interdicție Absolută de Armament:</span> Deținerea de arme de orice tip de către civili sau entități locale este strict interzisă și sancționată instantaneu de protocoalele ARX-9.</li>
+          </ul>
+          <div class="alert-box">
+            <strong>PROTOCOL DE EMBRAGO ACTIV:</strong> Cetățenii și structurile locale din fosta zonă a Șoimilor Negri <u>nu au voie</u> să dețină arme, acțiuni la companii sau drepturi de producție pentru filme sub licență proprie.
+          </div>
+        </article>
+
+        <article class="sec-card">
+          <span class="sec-num">04 // INOVAȚIE &amp; CONTROL DIGITAL</span>
+          <h2 class="sec-title">Tehnologie și cercetare</h2>
+          <p>
+            Înainte de înfrângere, Șoimii Negri erau recunoscuți pentru avansul lor în <strong>roboți, tehnologie și inteligență artificială</strong>. Astăzi, întreaga lor moștenire tehnologică a fost confiscată și reconvertită:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Internet, AI și Roboți sub Controlul Imperium:</span> Fiecare rețea digitală, server de inteligență artificială și unitate robotică locală funcționează exclusiv sub codul și monitorizarea directă a <strong>Imperium</strong>.</li>
+            <li><span class="highlight">Monopol Tech Românesc:</span> Singurele companii tehnologice autorizate să opereze pe teritoriul Unității sunt companiile românești <span class="highlight-gold">Expocraft</span> și <span class="highlight-gold">Astra Vortex</span>, care gestionează infrastructura cyber, sistemele autonome și reconstrucția digitală.</li>
+            <li><span class="highlight">Origine Virtuală (2023):</span> Arhitectura de monitorizare și simulare urbană moștenește direct protocoalele testate în mediul virtual în 2023, eliminate de orice capabilitate militară locală.</li>
+          </ul>
+        </article>
+
+        <article class="sec-card full-width">
+          <span class="sec-num">05 // OPERAȚIUNI CIVILE &amp; RESTRICȚII</span>
+          <h2 class="sec-title">Administrare</h2>
+          <p>
+            Administrarea Unității Teritoriale Administrative este rece, strictă și lipsită de simbolistică națională, funcționând pe baza unui set de interdicții economice și civice valabile pe toată durata celor <strong>50 de ani de ocupație</strong>:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Interdicția de a Deține Acțiuni:</span> Entitățile și cetățenii locali nu au voie să dețină acțiuni sau participații financiare în companii (cu atât mai puțin în monopolul tehnologic asigurat de <em>Expocraft</em> și <em>Astra Vortex</em>).</li>
+            <li><span class="highlight">Sectoare Codificate:</span> În locul regiunilor istorice, teritoriul este împărțit în sectoare administrative numerotate, monitorizate digital în timp real de rețelele centrale.</li>
+            <li><span class="highlight">Reabilitare Civică Asistată:</span> Populația are acces garantat la utilități, servicii medicale și muncă tehnologică sub coordonare centrală, dar fără autonomie politică sau financiară până la reevaluarea mandatului din 2074.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+	<!-- ===================================================== -->
+    <!-- STATUL 3: TERITORIUL KRIMBOX                          -->
+    <!-- ===================================================== -->
+    <section id="krimbox" class="state-view" aria-label="Teritoriul Krimbox">
+      <div class="hero-card">
+        <div class="hero-meta">
+          <span class="badge">Stat Succesor // 03</span>
+          <span class="badge badge-gold">Statut: Victimă Istorică Protejată</span>
+          <span class="badge">Reconstrucție Cyber-Imperială</span>
+        </div>
+        <h1 class="hero-title">Teritoriul Krimbox</h1>
+        <p class="hero-subtitle">
+          Regiune inițial nedezvoltată, devastată de ocupația <span class="highlight">Tengoliștilor</span> și forțată să intre în <em>Pactul Tirolului de Sud</em> pentru a nu dispărea. Recunoscut drept victimă a GHG și a Șoimilor Negri, Krimbox trece acum printr-un salt accelerat bazat pe <span class="highlight-gold">resurse naturale</span>.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Clasificare Istorică</div>
+            <div class="stat-value">Victimă GHG &amp; Șoimii Negri</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Fostă Alianță Forțată</div>
+            <div class="stat-value">Pactul Tirolului de Sud</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Stare Inițială</div>
+            <div class="stat-value">Nedezvoltat (Reconstrucție)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Profil Tehnologic</div>
+            <div class="stat-value">Resurse Naturale Strategice</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sections-grid">
+        <article class="sec-card">
+          <span class="sec-num">01 // ARHIVĂ CRONOLOGICĂ</span>
+          <h2 class="sec-title">Istorie</h2>
+          <p>
+            <strong>Teritoriul Krimbox</strong> poartă în cronica <em>Renașterii 2025</em> stigmatul onorabil al unei regiuni prinse între marii actori ai conflictului. Fiind un <span class="highlight">teritoriu nedezvoltat la început</span>, cu infrastructură modestă și capacitate redusă de apărare, a devenit o țintă ușoară și a fost ocupat de forțele <strong>Tengoliștilor</strong>.
+          </p>
+          <p>
+            Pentru a supraviețui și a nu fi șters definitiv de pe hartă, conducerea locală a fost obligată să adere la <span class="highlight-gold">Pactul Tirolului de Sud</span>, o alianță dominată de <strong>GHG</strong> și <strong>Șoimii Negri</strong>. După prăbușirea acestor facțiuni, Comunitatea și Imperium au analizat circumstanțele și au clasificat oficial Krimbox drept <strong>victimă a GHG și a Șoimilor Negri</strong>, oferindu-i protecție și statut de reconstrucție asistată.
+          </p>
+        </article>
+
+        <article class="sec-card">
+          <span class="sec-num">02 // GUVERNANȚĂ &amp; SISTEM</span>
+          <h2 class="sec-title">Organizare politică și tehnocrată</h2>
+          <p>
+            Nefiind tratat ca un agresor de război, Krimbox dispune de o <strong>administrație civilă și tehnocrată de tranziție</strong>, orientată spre stabilizare și modernizare accelerată:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Consiliul de Salvgardare și Reconstrucție:</span> Reunește specialiști locali și tehnocrați delegați, având misiunea de a șterge urmele ocupației tengoliste și ale presiunii exercitate de fostul <em>Pact al Tirolului de Sud</em>.</li>
+            <li><span class="highlight">Statut Protejat (Fără Pedepse):</span> Nu suportă regimul punitiv de 50 de ani impus Șoimilor Negri, beneficiind de cooperare directă cu structurile centrale ale Comunității și Imperium.</li>
+            <li><span class="highlight">Autonomie Progresivă:</span> Pe măsură ce infrastructura regională este adusă la standardele cyber-imperiale, competențele administrative locale sunt extinse treptat.</li>
+          </ul>
+        </article>
+
+        <article class="sec-card">
+          <span class="sec-num">03 // DOCTRINĂ &amp; SECURITATE</span>
+          <h2 class="sec-title">Strategie</h2>
+          <p>
+            Doctrina strategică a Teritoriului Krimbox este definită de <strong>Neutralitate Defensivă și Garantarea Supraviețuirii</strong>:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Lecția Pactului Tirolului de Sud:</span> Regiunea a renunțat definitiv la alianțele riscante cu facțiuni ostile, bazându-se exclusiv pe umbrela colectivă de securitate oferită de <strong>Comunitate</strong> și <strong>Imperium</strong>.</li>
+            <li><span class="highlight">Zonă-Tampon Montană și Umanitară:</span> Geografia sa strategică servește pentru monitorizarea passurilor și rutelor izolate, prevenind orice infiltrație viitoare a resturilor tengoliste.</li>
+            <li><span class="highlight">Apărare Pasivă:</span> Sisteme de senzori perimetrali și puncte automate de avertizare protejează comunitățile și zonele de extracție fără a împovăra economia locală.</li>
+          </ul>
+        </article>
+
+        <article class="sec-card">
+          <span class="sec-num">04 // INOVAȚIE &amp; EXTRACȚIE</span>
+          <h2 class="sec-title">Tehnologie și cercetare</h2>
+          <p>
+            Spre deosebire de centrele industriale grele ale Germaniei sau de industria avansată a RIE, avantajul strategic al Krimbox îl reprezintă <span class="highlight">resursele naturale</span>:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Valorificarea Resurselor Naturale:</span> Tehnologia și cercetarea din Krimbox sunt concentrate pe prospectare geologică avansată, extracție sustenabilă și rafinare primară a materiilor prime strategice.</li>
+            <li><span class="highlight">Salt Tehnologic din Stadiu Nedezvoltat:</span> Echipamentele modulare de energie și comunicații aduse prin programele de reconstrucție transformă rapid o regiune anterior izolată într-un nod conectat la rețeaua continentală.</li>
+            <li><span class="highlight">Reziliență de Teren:</span> Dezvoltarea de sisteme logistice adaptate reliefului dificil și infrastructurii în curs de modernizare.</li>
+          </ul>
+        </article>
+
+        <article class="sec-card full-width">
+          <span class="sec-num">05 // OPERAȚIUNI CIVILE</span>
+          <h2 class="sec-title">Administrare</h2>
+          <p>
+            Administrarea Teritoriului Krimbox îmbină pragmatismul tehnocrat cu programele de reparație istorică, transformând fosta zonă nedezvoltată și asediată într-un partener stabil:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Fonduri Prioritare de Reconstrucție:</span> Bugetul este susținut prin alocări speciale destinate reparării daunelor provocate de ocupația tengolistă, GHG și Șoimii Negri.</li>
+            <li><span class="highlight">Digitalizarea Serviciilor Publice:</span> Implementarea rapidă a administrației digitale pentru populație, facilitând accesul la sănătate, educație și locuri de muncă în sectorul resurselor.</li>
+            <li><span class="highlight">Transparență în Gestionarea Resurselor:</span> Contractele de extracție și export sunt monitorizate algoritmic pentru a garanta că veniturile rămân în beneficiul dezvoltării locale a Krimbox.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+	<!-- ===================================================== -->
+    <!-- STATUL 4: REPUBLICA IMPERIALĂ EUROPEANĂ (RIE)         -->
+    <!-- ===================================================== -->
+    <section id="rie" class="state-view" aria-label="Republica Imperială Europeană">
+      <div class="hero-card">
+        <div class="hero-meta">
+          <span class="badge">Stat Succesor // 04</span>
+          <span class="badge badge-gold">A Doua Uniune Europeană</span>
+          <span class="badge">Axa Pitești–București</span>
+        </div>
+        <h1 class="hero-title">Republica Imperială Europeană</h1>
+        <p class="hero-subtitle">
+          Aflată inițial sub <span class="highlight">conducere și influență rusă</span>, Republica a basculat decisiv sub autoritatea de la <span class="highlight-gold">Pitești și București</span>, devenind o a doua Uniune Europeană care și-a păstrat identitatea, activele economice și o bază de <span class="highlight">industrie avansată</span>.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Autoritate Centrală</div>
+            <div class="stat-value">Pitești &amp; București</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Model Statutar</div>
+            <div class="stat-value">A Doua Uniune Europeană</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Active &amp; Identitate</div>
+            <div class="stat-value">Păstrate Integral</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Profil Tehnologic</div>
+            <div class="stat-value">Industrie Avansată</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sections-grid">
+        <article class="sec-card">
+          <span class="sec-num">01 // ARHIVĂ CRONOLOGICĂ</span>
+          <h2 class="sec-title">Istorie</h2>
+          <p>
+            <strong>Republica Imperială Europeană (RIE)</strong> reprezintă cea mai amplă și mai ordonată transformare geopolitică din lumea post-conflict. Inițial aflată <span class="highlight">sub conducerea și sfera de control rusă</span>, structura sa politică și economică a trecut printr-o reorientare strategică decisivă către <span class="highlight-gold">autoritatea de la Pitești și București</span>.
+          </p>
+          <p>
+            Spre deosebire de Șoimii Negri (care au fost dezideologizați și ocupați) sau de fostul GHG (care a suferit un colaps economic total), Republica a reușit o tranziție inteligentă: a evoluat într-o <strong>a doua Uniune Europeană</strong> cu temelii tehnocrate și imperiale, păstrându-și atât <span class="highlight">identitatea istorică</span>, cât și marile <span class="highlight">active economice</span>.
+          </p>
+        </article>
+
+        <article class="sec-card">
+          <span class="sec-num">02 // GUVERNANȚĂ &amp; SISTEM</span>
+          <h2 class="sec-title">Organizare politică și tehnocrată</h2>
+          <p>
+            RIE funcționează ca o <strong>uniune republican-imperială de tip confederativ</strong>, echilibrând autonomia regională cu viziunea centrală a noii ere:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Dubla Axă Pitești–București:</span> Marile directive strategice, de securitate și de standardizare tehnologică sunt aliniate cu centrul tehnocrat de la <strong>Pitești</strong> și cu polul administrativ-diplomatic de la <strong>București</strong>.</li>
+            <li><span class="highlight">Conservarea Identității Europene:</span> Instituțiile culturale, consiliile regionale și structurile reprezentative continuă să funcționeze, dublate de comisii tehnocrate care elimină birocrația ineficientă a trecutului.</li>
+            <li><span class="highlight">Continuitate Financiară:</span> Băncile centrale, consorțiile industriale și fondurile strategice au rămas intacte, fiind reconectate la arhitectura Comunității și a Imperium.</li>
+          </ul>
+        </article>
+
+        <article class="sec-card">
+          <span class="sec-num">03 // DOCTRINĂ &amp; SECURITATE</span>
+          <h2 class="sec-title">Strategie</h2>
+          <p>
+            Doctrina strategică a Republicii Imperiale Europene este definită de <strong>Realism Diplomatic, Putere Economică și Ancorare Răsăriteană</strong>:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Punte Continentală:</span> Prin trecerea de sub conducere rusă sub tutela axei <strong>Pitești–București</strong>, RIE transformă o fostă falie geopolitică într-un coridor sigur de comerț, energie și apărare comună.</li>
+            <li><span class="highlight">Scut Strategic Integrat:</span> Structurile interne de ordine cooperează strâns cu comandamentul central pentru a preveni orice tentativă de recâștigare a vechii influențe rusești.</li>
+          </ul>
+        </article>
+
+        <article class="sec-card">
+          <span class="sec-num">04 // INOVAȚIE &amp; PRODUCȚIE</span>
+          <h2 class="sec-title">Tehnologie și cercetare</h2>
+          <p>
+            Păstrarea activelor economice a permis Republicii să își conserve și să își extindă cel mai mare atu al său: <span class="highlight">industria avansată</span>.
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Linii de Producție de Ultimă Generație:</span> Fabricile și centrele industriale moștenite din vechea eră au fost modernizate rapid la standarde cyber-imperiale, punând accent pe automatizare completă și inginerie de vârf.</li>
+            <li><span class="highlight">Interoperabilitate Tehnologică:</span> Infrastructura industrială, energetică și digitală a RIE este pe deplin compatibilă cu rețelele moderne ale Comunității (inclusiv protocoalele de tip <em>Jupmoxis</em> și <em>Vigilis</em>).</li>
+            <li><span class="highlight">Cercetare Aplicată Duală:</span> Universitățile și laboratoarele europene dezvoltă sisteme de logistică inteligentă, materiale compozite și securitate cibernetică pentru protecția pieței continentale.</li>
+          </ul>
+        </article>
+
+        <article class="sec-card full-width">
+          <span class="sec-num">05 // OPERAȚIUNI CIVILE</span>
+          <h2 class="sec-title">Administrare</h2>
+          <p>
+            Administrarea Republicii Imperiale Europene îmbină amploarea unei <strong>a doua Uniuni Europene</strong> cu disciplina și viteza decizională a sistemului tehnocrat:
+          </p>
+          <ul class="sec-list">
+            <li><span class="highlight">Piața Unică Cyber-Imperială:</span> Capitalurile, mărfurile și resursele circulă fără bariere între provinciile europene și polul de putere <strong>Pitești–București</strong>.</li>
+            <li><span class="highlight">Management Digital al Activelor:</span> Porturile, nodurile feroviare, uzinele și rezervele financiare păstrate după tranziție sunt administrate prin sisteme transparente în timp real, asigurând cel mai ridicat nivel de prosperitate și stabilitate dintre cele patru state succesoare.</li>
+            <li><span class="highlight">Coeziune Continentală:</span> Republica acționează ca un stabilizator economic pentru întreaga regiune, colaborând direct cu Confederația Germană și sprijinind modernizarea Teritoriului Krimbox.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+	</main>
+
+  <footer>
+    ARHIVA IMPERIALĂ CYBER // RENAȘTEREA 2025 &mdash; AUTORITATEA PITEȘTI &amp; BUCUREȘTI // PROTOCOL ACTIV
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.state-btn');
+      const views = document.querySelectorAll('.state-view');
+      const body = document.body;
+
+      function switchState(targetId) {
+        // Actualizează starea activă pe butoane
+        buttons.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.target === targetId);
+        });
+
+        // Afișează secțiunea selectată
+        views.forEach(view => {
+          view.classList.toggle('active', view.id === targetId);
+        });
+
+        // Schimbă tema cromatică imperială per stat
+        body.setAttribute('data-state', targetId);
+
+        // Scroll lin la începutul paginii
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.target;
+          switchState(targetId);
+        });
+      });
+
+      // Navigare rapidă din tastatură (tastele 1, 2, 3, 4)
+      const keyMap = { '1': 'germana', '2': 'soimi', '3': 'krimbox', '4': 'rie' };
+      document.addEventListener('keydown', (e) => {
+        if (keyMap[e.key]) {
+          switchState(keyMap[e.key]);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+<!-- ===================================================== -->
+  <!-- MODULUL VR HOLOGRAFIC 3D (INTERACTIV PENTRU CELE 4)   -->
+  <!-- ===================================================== -->
+  <style>
+    .vr-launch-bar {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+    }
+
+    .vr-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 14px 22px;
+      background: rgba(5, 7, 12, 0.92);
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 0 24px var(--accent-glow), inset 0 0 12px var(--accent-glow);
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .vr-btn:hover {
+      background: var(--accent);
+      color: #05070c;
+      transform: translateY(-2px);
+    }
+
+    /* Overlay VR Fullscreen */
+    .vr-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #020308;
+      overflow: hidden;
+      perspective: 1100px;
+    }
+
+    .vr-overlay.active {
+      display: block;
+    }
+
+    .vr-hud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      background: linear-gradient(to bottom, rgba(2, 3, 8, 0.92), transparent);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .vr-hud-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      color: var(--gold-bright);
+      letter-spacing: 2px;
+    }
+
+    .vr-hud-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .vr-close-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      padding: 10px 18px;
+      background: rgba(225, 29, 72, 0.2);
+      color: #fecdd3;
+      border: 1px solid var(--crimson);
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    .vr-close-btn:hover {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .vr-scene {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      cursor: grab;
+    }
+
+    .vr-scene:active {
+      cursor: grabbing;
+    }
+
+    .vr-world {
+      position: relative;
+      width: 680px;
+      height: 380px;
+      transform-style: preserve-3d;
+      transition: transform 0.08s ease-out;
+    }
+
+    /* Podea holografică 3D */
+    .vr-floor {
+      position: absolute;
+      width: 1400px;
+      height: 1400px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotateX(90deg) translateZ(-210px);
+      background-image:
+        linear-gradient(var(--accent-glow) 1px, transparent 1px),
+        linear-gradient(90deg, var(--accent-glow) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.55;
+      pointer-events: none;
+      border: 2px solid var(--accent);
+    }
+
+    /* Panouri holografice flotante */
+    .vr-panel {
+      position: absolute;
+      width: 320px;
+      padding: 20px;
+      background: rgba(8, 12, 22, 0.86);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      box-shadow: 0 0 28px var(--accent-glow), inset 0 0 18px rgba(0, 0, 0, 0.7);
+      color: #e2e8f0;
+      backface-visibility: hidden;
+    }
+
+    .vr-panel h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 6px;
+    }
+
+    .vr-panel p {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    .vr-panel-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Poziționare în cerc 3D */
+    .vr-p-center { left: 180px; top: 90px; transform: translateZ(180px); }
+    .vr-p-left   { left: 180px; top: 90px; transform: rotateY(-58deg) translateZ(290px); }
+    .vr-p-right  { left: 180px; top: 90px; transform: rotateY(58deg) translateZ(290px); }
+    .vr-p-back   { left: 180px; top: 90px; transform: rotateY(180deg) translateZ(290px); }
+
+    .vr-hint {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      background: rgba(5, 7, 12, 0.78);
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+  </style>
+
+  <div class="vr-launch-bar">
+    <button class="vr-btn" id="openVrBtn">⚡ INTRĂ ÎN CAMERA VR 3D</button>
+  </div>
+
+  <div class="vr-overlay" id="vrOverlay" aria-hidden="true">
+    <div class="vr-hud">
+      <div>
+        <div class="vr-hud-title" id="vrTitle">MODUL VR // CONFEDERAȚIA GERMANĂ</div>
+        <div class="vr-hud-sub" id="vrSubtitle">Simulare holografică 3D conectată la Arhiva Imperială</div>
+      </div>
+      <button class="vr-close-btn" id="closeVrBtn">IEȘI DIN VR [ESC]</button>
+    </div>
+
+    <div class="vr-scene" id="vrScene">
+      <div class="vr-world" id="vrWorld">
+        <div class="vr-floor"></div>
+
+        <div class="vr-panel vr-p-center">
+          <span class="vr-panel-tag">NUCLEU // 01</span>
+          <h3 id="vrC1Title">Centru de Comandă</h3>
+          <p id="vrC1Text"></p>
+        </div>
+
+        <div class="vr-panel vr-p-left">
+          <span class="vr-panel-tag">TEHNOLOGIE // 02</span>
+          <h3 id="vrC2Title">Profil Tech</h3>
+          <p id="vrC2Text"></p>
+        </div>
+
+        <div class="vr-panel vr-p-right">
+          <span class="vr-panel-tag">SECURITATE // 03</span>
+          <h3 id="vrC3Title">Statut Strategic</h3>
+          <p id="vrC3Text"></p>
+        </div>
+
+        <div class="vr-panel vr-p-back">
+          <span class="vr-panel-tag">ARHIVĂ // 04</span>
+          <h3 id="vrC4Title">Protocol Istoric</h3>
+          <p id="vrC4Text"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="vr-hint">TRAGE CU MOUSE-UL SAU DEGETUL PENTRU A ROTI CAMERA 3D • ESC PENTRU IEȘIRE</div>
+  </div>
+
+  <script>
+    (function () {
+      const vrData = {
+        germana: {
+          title: 'MODUL VR // CONFEDERAȚIA GERMANĂ',
+          sub: 'Citadela Tehnocratică Viena — Foste structuri GHG',
+          c1: ['Centru de Comandă: Viena', 'Directoratul de Sinteză gestionează landurile germane pe modelul tehnocratic al Comunității, păstrând identitatea națională.'],
+          c2: ['Lasere & Mașinării Grele', 'Uzine robotizate, sisteme laser industriale de mare putere și companii tech mari integrate în rețeaua Jupmoxis.'],
+          c3: ['Scut Industrial Continental', 'Apărare activă și suport logistic pe axa Dunăre–Marea Neagră–Canalul Transcaspic.'],
+          c4: ['Reconstrucție Post-GHG', 'Formată după colapsul economic și militar al fostului GHG, fără sancțiuni punitive de ocupație.']
+        },
+        soimi: {
+          title: 'MODUL VR // ȘOIMII NEGRI (UTA)',
+          sub: 'Zonă de Ocupație Militară de 50 de Ani (2024–2074)',
+          c1: ['Autoritate Directă Imperium', 'Fără ideologie, fără parlament suveran, fără partide. Precedent virtual activ din 2023, fondare reală în martie 2024.'],
+          c2: ['Monopol Tech Românesc', 'Internetul, AI-ul și roboții sunt sub controlul Imperium. Singurele companii autorizate: Expocraft și Astra Vortex.'],
+          c3: ['Pază Exclusivă ARX-9', 'Fără armată, fără poliție, fără servicii secrete. Interdicție totală de a deține arme, acțiuni sau filme sub licență proprie.'],
+          c4: ['Verdict Istoric', 'Considerați vinovați în lore; au vrut să ocupe România și au sfârșit ocupați și anihilați politic.']
+        },
+        krimbox: {
+          title: 'MODUL VR // TERITORIUL KRIMBOX',
+          sub: 'Victimă Istorică Protejată — Reconstrucție Accelerată',
+          c1: ['Consiliul de Salvgardare', 'Administrație tehnocrată de tranziție orientată spre stabilizare și modernizare cyber-imperială.'],
+          c2: ['Resurse Naturale Strategice', 'Cercetare și extracție sustenabilă a materiilor prime, ridicând o regiune inițial nedezvoltată.'],
+          c3: ['Neutralitate Defensivă', 'Zonă-tampon montană protejată sub umbrela de securitate a Comunității și a Imperium.'],
+          c4: ['Pactul Tirolului de Sud', 'Fostă victimă a GHG și a Șoimilor Negri, ocupată de Tengoliști și forțată să intre în alianță pentru a nu dispărea.']
+        },
+        rie: {
+          title: 'MODUL VR // REPUBLICA IMPERIALĂ EUROPEANĂ',
+          sub: 'A Doua Uniune Europeană — Axa Pitești–București',
+          c1: ['Autoritatea Pitești–București', 'Trecută de sub conducerea rusă sub axa Pitești–București, păstrând identitatea și activele economice.'],
+          c2: ['Industrie Avansată', 'Linii de producție automatizate de ultimă generație, compatibile cu protocoalele Jupmoxis și Vigilis.'],
+          c3: ['Punte Continentală', 'Scut strategic integrat care previne orice tentativă de recâștigare a influenței rusești.'],
+          c4: ['Piața Unică Cyber-Imperială', 'Cel mai ridicat nivel de prosperitate și stabilitate economică dintre toate statele succesoare.']
+        }
+      };
+
+      const overlay = document.getElementById('vrOverlay');
+      const openBtn = document.getElementById('openVrBtn');
+      const closeBtn = document.getElementById('closeVrBtn');
+      const world = document.getElementById('vrWorld');
+      const scene = document.getElementById('vrScene');
+
+      let rotX = -6;
+      let rotY = 0;
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      function updateVrContent() {
+        const state = document.body.getAttribute('data-state') || 'germana';
+        const d = vrData[state] || vrData.germana;
+        document.getElementById('vrTitle').textContent = d.title;
+        document.getElementById('vrSubtitle').textContent = d.sub;
+        document.getElementById('vrC1Title').textContent = d.c1[0];
+        document.getElementById('vrC1Text').textContent = d.c1[1];
+        document.getElementById('vrC2Title').textContent = d.c2[0];
+        document.getElementById('vrC2Text').textContent = d.c2[1];
+        document.getElementById('vrC3Title').textContent = d.c3[0];
+        document.getElementById('vrC3Text').textContent = d.c3[1];
+        document.getElementById('vrC4Title').textContent = d.c4[0];
+        document.getElementById('vrC4Text').textContent = d.c4[1];
+      }
+
+      function applyTransform() {
+        world.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      }
+
+      openBtn.addEventListener('click', () => {
+        updateVrContent();
+        rotX = -6;
+        rotY = 0;
+        applyTransform();
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
+      });
+
+      function closeVr() {
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+
+      closeBtn.addEventListener('click', closeVr);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('active')) {
+          closeVr();
+        }
+      });
+
+      // Rotire 3D cu mouse-ul
+      scene.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        rotY += dx * 0.35;
+        rotX = Math.max(-35, Math.min(25, rotX - dy * 0.25));
+        startX = e.clientX;
+        startY = e.clientY;
+        applyTransform();
+      });
+
+      window.addEventListener('mouseup', () => { isDragging = false; });
+
+      // Suport touch pentru telefon/tabletă
+      scene.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        rotY += dx * 0.35;
+        rotX = Math.max(-35, Math.min(25, rotX - dy * 0.25));
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        applyTransform();
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => { isDragging = false; });
+    })();
+  </script>
+  <!-- ===================================================== -->
+  <!-- HARTA STRATEGICĂ CYBER-IMPERIALĂ (APPEND-ONLY)        -->
+  <!-- ===================================================== -->
+  <style>
+    .map-launch-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 200;
+    }
+
+    .map-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 14px 22px;
+      background: rgba(5, 7, 12, 0.92);
+      color: var(--gold-bright);
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.25), inset 0 0 12px rgba(212, 175, 55, 0.12);
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .map-btn:hover {
+      background: var(--gold);
+      color: #05070c;
+      transform: translateY(-2px);
+    }
+
+    .map-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(2, 4, 10, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 28px;
+      overflow-y: auto;
+    }
+
+    .map-overlay.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-container {
+      width: 100%;
+      max-width: 1060px;
+      background: rgba(10, 15, 25, 0.94);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85), inset 0 0 24px rgba(212, 175, 55, 0.08);
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding-bottom: 12px;
+    }
+
+    .map-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: var(--gold-bright);
+      letter-spacing: 1px;
+    }
+
+    .map-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .map-close-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      padding: 10px 16px;
+      background: rgba(225, 29, 72, 0.2);
+      color: #fecdd3;
+      border: 1px solid var(--crimson);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .map-close-btn:hover {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .map-stage {
+      position: relative;
+      width: 100%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.08), transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .map-node:hover {
+      filter: drop-shadow(0 0 12px currentColor);
+    }
+
+    .map-legend {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .map-info-card {
+      background: rgba(5, 7, 12, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .map-info-card strong {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+  </style>
+
+  <div class="map-launch-bar">
+    <button class="map-btn" id="openMapBtn">🗺️ HARTA STRATEGICĂ</button>
+  </div>
+
+  <div class="map-overlay" id="mapOverlay" aria-hidden="true">
+    <div class="map-container">
+      <div class="map-header">
+        <div>
+          <h2>Harta Strategică // Renașterea 2025</h2>
+          <p>Dă click pe orice stat succesor pentru a deschide profilul complet.</p>
+        </div>
+        <button class="map-close-btn" id="closeMapBtn">ÎNCHIDE [ESC]</button>
+      </div>
+
+      <div class="map-stage">
+        <svg class="map-svg" viewBox="0 0 1000 460" role="img" aria-label="Harta strategică a celor 4 state succesoare">
+          <!-- Linii strategice / conexiuni -->
+          <g stroke-width="2" stroke-dasharray="6 6" opacity="0.7">
+            <line x1="250" y1="190" x2="540" y2="255" stroke="#f59e0b" />
+            <line x1="410" y1="115" x2="540" y2="255" stroke="#e11d48" />
+            <line x1="360" y1="335" x2="540" y2="255" stroke="#10b981" />
+            <line x1="540" y1="255" x2="770" y2="180" stroke="#00e5ff" />
+            <line x1="250" y1="190" x2="360" y2="335" stroke="rgba(255,255,255,0.28)" />
+            <line x1="250" y1="190" x2="410" y2="115" stroke="rgba(255,255,255,0.28)" />
+          </g>
+
+          <!-- Zone teritoriale stilizate -->
+          <polygon points="150,150 320,120 350,240 190,260" fill="rgba(245, 158, 11, 0.14)" stroke="#f59e0b" stroke-width="2" />
+          <polygon points="335,70 495,65 510,165 365,175" fill="rgba(225, 29, 72, 0.16)" stroke="#e11d48" stroke-width="2" />
+          <polygon points="265,280 445,285 430,395 280,385" fill="rgba(16, 185, 129, 0.15)" stroke="#10b981" stroke-width="2" />
+          <polygon points="620,105 900,95 920,275 635,280" fill="rgba(0, 229, 255, 0.12)" stroke="#00e5ff" stroke-width="2" />
+
+          <!-- Nod Central: Pitești - București (Autoritate Imperium) -->
+          <g>
+            <circle cx="540" cy="255" r="24" fill="rgba(212, 175, 55, 0.2)" stroke="#f5d76e" stroke-width="2.5" />
+            <circle cx="540" cy="255" r="8" fill="#f5d76e" />
+            <text x="540" y="302" text-anchor="middle" fill="#f5d76e" font-family="Orbitron, sans-serif" font-size="13" font-weight="700">AXA PITEȘTI–BUCUREȘTI</text>
+            <text x="540" y="320" text-anchor="middle" fill="#cbd5e1" font-family="Rajdhani, sans-serif" font-size="12">Comandament Central Imperium</text>
+          </g>
+
+          <!-- Nod 1: Confederația Germană -->
+          <g class="map-node" data-go="germana" style="color:#f59e0b">
+            <circle cx="250" cy="190" r="14" fill="#f59e0b" />
+            <text x="250" y="162" text-anchor="middle" fill="#fde68a" font-family="Orbitron, sans-serif" font-size="13" font-weight="700">1. CONFEDERAȚIA GERMANĂ</text>
+            <text x="250" y="222" text-anchor="middle" fill="#e2e8f0" font-family="Rajdhani, sans-serif" font-size="12">Viena • Lasere &amp; Mașinării</text>
+          </g>
+
+          <!-- Nod 2: Șoimii Negri (UTA) -->
+          <g class="map-node" data-go="soimi" style="color:#e11d48">
+            <circle cx="410" cy="115" r="14" fill="#e11d48" />
+            <text x="410" y="88" text-anchor="middle" fill="#fecdd3" font-family="Orbitron, sans-serif" font-size="13" font-weight="700">2. ȘOIMII NEGRI (UTA)</text>
+            <text x="410" y="148" text-anchor="middle" fill="#e2e8f0" font-family="Rajdhani, sans-serif" font-size="12">Ocupație 50 Ani • ARX-9</text>
+          </g>
+
+          <!-- Nod 3: Teritoriul Krimbox -->
+          <g class="map-node" data-go="krimbox" style="color:#10b981">
+            <circle cx="360" cy="335" r="14" fill="#10b981" />
+            <text x="360" y="308" text-anchor="middle" fill="#a7f3d0" font-family="Orbitron, sans-serif" font-size="13" font-weight="700">3. TERITORIUL KRIMBOX</text>
+            <text x="360" y="368" text-anchor="middle" fill="#e2e8f0" font-family="Rajdhani, sans-serif" font-size="12">Resurse Naturale • Victimă</text>
+          </g>
+
+          <!-- Nod 4: RIE -->
+          <g class="map-node" data-go="rie" style="color:#00e5ff">
+            <circle cx="770" cy="180" r="14" fill="#00e5ff" />
+            <text x="770" y="152" text-anchor="middle" fill="#a5f3fc" font-family="Orbitron, sans-serif" font-size="13" font-weight="700">4. REPUBLICA IMPERIALĂ EUROPEANĂ</text>
+            <text x="770" y="212" text-anchor="middle" fill="#e2e8f0" font-family="Rajdhani, sans-serif" font-size="12">A Doua UE • Industrie Avansată</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="map-legend">
+        <div class="map-info-card" style="border-left-color:#f59e0b">
+          <strong>CONFEDERAȚIA GERMANĂ</strong>
+          Fostul GHG, autonomie tehnocrată la Viena, lasere și mașinării grele.
+        </div>
+        <div class="map-info-card" style="border-left-color:#e11d48">
+          <strong>ȘOIMII NEGRI (UTA)</strong>
+          Ocupație 2024–2074, pază ARX-9, monopol Expocraft &amp; Astra Vortex.
+        </div>
+        <div class="map-info-card" style="border-left-color:#10b981">
+          <strong>TERITORIUL KRIMBOX</strong>
+          Fostă victimă nedezvoltată, reconstruită prin resurse naturale.
+        </div>
+        <div class="map-info-card" style="border-left-color:#00e5ff">
+          <strong>REP. IMPERIALĂ EUROPEANĂ</strong>
+          Axa Pitești–București, identitate și active păstrate, industrie avansată.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const mapOverlay = document.getElementById('mapOverlay');
+      const openMapBtn = document.getElementById('openMapBtn');
+      const closeMapBtn = document.getElementById('closeMapBtn');
+      const nodes = document.querySelectorAll('.map-node');
+
+      function closeMap() {
+        mapOverlay.classList.remove('active');
+        mapOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      openMapBtn.addEventListener('click', () => {
+        mapOverlay.classList.add('active');
+        mapOverlay.setAttribute('aria-hidden', 'false');
+      });
+
+      closeMapBtn.addEventListener('click', closeMap);
+
+      mapOverlay.addEventListener('click', (e) => {
+        if (e.target === mapOverlay) closeMap();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mapOverlay.classList.contains('active')) {
+          closeMap();
+        }
+      });
+
+      nodes.forEach(node => {
+        node.addEventListener('click', () => {
+          const targetId = node.dataset.go;
+          const targetBtn = document.querySelector(`.state-btn[data-target="${targetId}"]`);
+          if (targetBtn) targetBtn.click();
+          closeMap();
+        });
+      });
+    })();
+  </script>
